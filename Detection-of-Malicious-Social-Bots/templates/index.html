@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twitter Bot & URL Detector</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+        .home-card {
+            background: #fff;
+            width: 95%;
+            max-width: 600px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+            text-align: center;
+            margin-top: 30px;
+        }
+        textarea {
+            height: 130px;
+        }
+        .footer-links {
+            margin-top: 25px;
+            font-size: 15px;
+        }
+        .footer-links a {
+            margin: 0 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="home-card">
+        <h1 style="color:#1e3a8a; margin-bottom:20px;">Twitter Bot & URL Detector</h1>
+        <p style="color:#444; margin-bottom:20px;">
+            Enter any tweet or URL. The system will analyze:
+            <br>✅ Bot/Human Classification<br>✅ Malicious URL Detection
+        </p>
+
+        <form method="POST" action="/predict">
+            <textarea name="tweet" placeholder="Enter tweet or URL here..."></textarea>
+            <button type="submit">Analyze</button>
+        </form>
+
+        <div class="footer-links">
+            <a href="/login">User Login</a> |
+            <a href="/register">Register</a> |
+            <a href="/admin/login">Admin Login</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+        .dashboard {
+            margin: 30px auto;
+            width: 95%;
+            max-width: 1000px;
+            padding: 20px;
+            background:white;
+            border-radius:18px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top:20px;
+        }
+        th {
+            background:#1e3a8a;
+            color:white;
+            padding:12px;
+        }
+        td {
+            padding:10px;
+            border-bottom:1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        <h2 style="color:#1e3a8a;">Admin Dashboard</h2>
+        <p>Total Predictions Logged: {{ preds|length }}</p>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Tweet / URL</th>
+                <th>Prediction</th>
+                <th>Confidence</th>
+                <th>Date</th>
+            </tr>
+
+            {% for row in preds %}
+            <tr>
+                <td>{{ row['id'] }}</td>
+                <td>{{ row['tweet'] }}</td>
+                <td>{{ row['prediction'] }}</td>
+                <td>{{ row['confidence'] }}</td>
+                <td>{{ row['created_at'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>

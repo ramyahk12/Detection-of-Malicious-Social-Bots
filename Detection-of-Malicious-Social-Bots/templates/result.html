@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+        .result-card {
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+            padding: 25px 30px;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        .heading {
+            color: #1e3a8a;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .tweet-box {
+            background: #eef4ff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .prediction-label {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .safe {
+            color: #15803d;
+        }
+
+        .danger {
+            color: #b91c1c;
+        }
+
+        .neutral {
+            color: #1e3a8a;
+        }
+
+        .confidence {
+            font-size: 16px;
+            color: #4b5563;
+            margin-bottom: 15px;
+        }
+
+        .url-card {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .back-btn {
+            margin-top: 25px;
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #1e40af;
+        }
+
+        ul {
+            margin-left: 18px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="result-card">
+        <h2 class="heading">Prediction Result</h2>
+
+        <div class="tweet-box">
+            <strong>Your Input:</strong><br>
+            {{ tweet }}
+        </div>
+
+        <div class="prediction-section">
+            <p class="prediction-label {% if result == 'Bot' %}danger{% else %}safe{% endif %}">
+                {{ result }}
+            </p>
+            <p class="confidence"><b>Confidence:</b> {{ confidence }}</p>
+        </div>
+
+        {% if urls_found > 0 %}
+            <h3 class="heading" style="font-size:20px;">URL Analysis</h3>
+
+            {% for u in url_results %}
+                <div class="url-card">
+                    <p><b>URL:</b> {{ u.url }}</p>
+
+                    {% if u.malicious %}
+                        <p class="danger"><b>Status:</b> 🚨 Malicious</p>
+                        <ul>
+                            {% for r in u.reasons %}
+                                <li>{{ r }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="safe"><b>Status:</b> ✅ Safe</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <a class="back-btn" href="/">Go Back</a>
+    </div>
+
+</body>
+</html>

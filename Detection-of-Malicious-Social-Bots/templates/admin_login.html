@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+        .form-card {
+            background:#fff;
+            padding:35px;
+            max-width:450px;
+            margin:auto;
+            margin-top:40px;
+            border-radius:18px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.09);
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <h2 style="color:#1e3a8a;">Admin Login</h2>
+
+        <form method="POST">
+            <input name="username" placeholder="Admin Username" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+
+        {% if error %}
+            <p style="color:#b91c1c; margin-top:10px;">{{ error }}</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
